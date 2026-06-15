@@ -5,13 +5,13 @@ import java.util.Map;
 
 /**
  * ============================================================
- * TASK 1 / TASK 3  –  Binary Search Tree (BST) Catalogue
+ * TASK 1 / TASK 3  -  Binary Search Tree (BST) Catalogue
  * ============================================================
  * Primary index  : BST keyed by ISBN              O(log n)
  * Secondary indexes (HashMaps):
- *   titleIndex  : lowercase title  → ISBN         O(1) exact / O(k) partial
- *   authorIndex : lowercase author → List<ISBN>
- *   genreIndex  : lowercase genre  → List<ISBN>   O(1) genre lookup
+ *   titleIndex  : lowercase title  -> ISBN         O(1) exact / O(k) partial
+ *   authorIndex : lowercase author -> List<ISBN>
+ *   genreIndex  : lowercase genre  -> List<ISBN>   O(1) genre lookup
  *
  * All three maps stay in sync on every insert / remove.
  * ============================================================

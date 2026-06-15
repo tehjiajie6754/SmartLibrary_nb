@@ -29,7 +29,7 @@ public class Book {
     String genre;
     int    borrowCount;   // total times this book has ever been borrowed
 
-    // --- Member ratings: userId → stars (1-5) ---
+    // --- Member ratings: userId -> stars (1-5) ---
     Map<String, Integer> ratings;
 
     // --- Multiple physical copies ---

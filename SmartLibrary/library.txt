@@ -1,9 +1,9 @@
 BOOK | 1001 | Dune | Frank Herbert | Aisle 1 / Shelf A | Sci-Fi | 15
 COPY | 1 | 25006757 | 2026-06-03 | 2026-06-10 | false
 COPY | 2 | null | null | null | false
-RATING | 25006757 | 5
 RATING | 25006805 | 3
 RATING | 25006001 | 5
+RATING | 25006757 | 5
 BOOK | 1002 | The Hitchhiker's Guide to the Galaxy | Douglas Adams | Aisle 1 / Shelf A | Sci-Fi | 8
 COPY | 1 | null | null | null | false
 RATING | 25006805 | 3
@@ -17,13 +17,13 @@ BOOK | 1004 | Harry Potter and the Philosopher's Stone | J.K. Rowling | Aisle 1 
 COPY | 1 | 25006757 | 2026-06-02 | 2026-06-09 | false
 COPY | 2 | 25006001 | 2026-06-05 | 2026-06-12 | false
 COPY | 3 | 25006739 | 2026-06-04 | 2026-06-11 | false
-RATING | 25006757 | 3
-RATING | 25006001 | 4
 RATING | 25006739 | 5
+RATING | 25006001 | 4
+RATING | 25006757 | 3
 BOOK | 1005 | The Girl with the Dragon Tattoo | Stieg Larsson | Aisle 2 / Shelf A | Mystery | 7
 COPY | 1 | null | null | null | false
-RATING | 25006754 | 4
 RATING | 25006739 | 3
+RATING | 25006754 | 4
 BOOK | 1006 | A Study in Scarlet | Arthur Conan Doyle | Aisle 2 / Shelf A | Mystery | 10
 COPY | 1 | null | null | null | false
 COPY | 2 | null | null | null | false
@@ -56,12 +56,12 @@ COPY | 1 | null | null | null | false
 BOOK | 1015 | The Da Vinci Code | Dan Brown | Aisle 4 / Shelf B | Thriller | 14
 COPY | 1 | 25006001 | 2026-06-04 | 2026-06-11 | false
 COPY | 2 | 25006805 | 2026-06-06 | 2026-06-13 | false
-RATING | 25006754 | 4
 RATING | 25006739 | 4
+RATING | 25006754 | 4
 BOOK | 1016 | Gone Girl | Gillian Flynn | Aisle 4 / Shelf B | Thriller | 6
 COPY | 1 | null | null | null | false
-RATING | 25006754 | 4
 RATING | 25006739 | 4
+RATING | 25006754 | 4
 BOOK | 1017 | Guns, Germs, and Steel | Jared Diamond | Aisle 5 / Shelf A | History | 7
 COPY | 1 | null | null | null | false
 RATING | 25006757 | 4

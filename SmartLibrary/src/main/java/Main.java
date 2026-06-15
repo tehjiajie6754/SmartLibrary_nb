@@ -1,6 +1,6 @@
 /**
  * ============================================================
- * Main – Program Entry Point
+ * Main - Program Entry Point
  * ============================================================
  * This is where the program starts.
  * It simply creates a SmartLibrary and runs the menu.

@@ -8,9 +8,9 @@ import java.util.Set;
 /**
  * Represents a registered library member.
  *
- * borrowedKeys  – "isbn:copyId" for copies currently on loan (max 2)
- * genreCounts   – how many books per genre this user has ever borrowed
- * readHistory   – every ISBN this user has ever borrowed (persists after return,
+ * borrowedKeys  - "isbn:copyId" for copies currently on loan (max 2)
+ * genreCounts   - how many books per genre this user has ever borrowed
+ * readHistory   - every ISBN this user has ever borrowed (persists after return,
  *                 used to filter out already-read books from recommendations)
  */
 public class User {

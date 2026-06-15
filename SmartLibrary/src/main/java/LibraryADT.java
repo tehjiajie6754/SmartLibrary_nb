@@ -1,6 +1,6 @@
 /**
  * ============================================================
- * TASK 4 – ADT Designer: The Library Interface
+ * TASK 4 - ADT Designer: The Library Interface
  * ============================================================
  * Defines WHAT the library can do without revealing HOW.
  * Callers never need to know about the BST, HashMap indexes,

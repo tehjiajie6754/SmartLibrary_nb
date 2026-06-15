@@ -7,7 +7,7 @@ import java.util.Locale;
 
 /**
  * ============================================================
- * TASK 5 – Admin Logic + Console Interface
+ * TASK 5 - Admin Logic + Console Interface
  * ============================================================
  * Implements LibraryADT and wires together:
  * BST catalogue (primary + HashMap secondary indexes)
@@ -17,9 +17,9 @@ import java.util.Locale;
  * Reservation (Queue<String> inside each Book node)
  *
  * Persistence (3 separate files):
- * library.txt – books + copies
- * users.txt – members + borrowed-key list + genre stats
- * reservations.txt – per-ISBN waitlists
+ * library.txt - books + copies
+ * users.txt - members + borrowed-key list + genre stats
+ * reservations.txt - per-ISBN waitlists
  * ============================================================
  */
 public class SmartLibrary implements LibraryADT {
@@ -63,7 +63,7 @@ public class SmartLibrary implements LibraryADT {
     private final BorrowStack history = new BorrowStack();
 
     // ===========================================================
-    // LibraryADT – Member management
+    // LibraryADT - Member management
     // ===========================================================
 
     @Override
@@ -84,7 +84,7 @@ public class SmartLibrary implements LibraryADT {
             return;
         }
         if (!user.borrowedKeys.isEmpty()) {
-            System.out.println("  Cannot remove \"" + user.name + "\" — " +
+            System.out.println("  Cannot remove \"" + user.name + "\" - " +
                     user.borrowedKeys.size() + " active loan(s). Return all books first.");
             return;
         }
@@ -116,7 +116,7 @@ public class SmartLibrary implements LibraryADT {
     }
 
     // ===========================================================
-    // LibraryADT – Catalogue management (Admin)
+    // LibraryADT - Catalogue management (Admin)
     // ===========================================================
 
     @Override
@@ -135,7 +135,7 @@ public class SmartLibrary implements LibraryADT {
         for (int i = 1; i <= quantity; i++)
             book.addCopy(new Copy(i));
         catalogue.insert(book);
-        System.out.printf("  Book registered: ISBN %d – \"%s\" by %s [%s] (%d copy/copies)%n",
+        System.out.printf("  Book registered: ISBN %d - \"%s\" by %s [%s] (%d copy/copies)%n",
                 isbn, title, author, genre, quantity);
     }
 
@@ -149,12 +149,12 @@ public class SmartLibrary implements LibraryADT {
         for (Copy c : book.copies) {
             if (!c.isAvailable()) {
                 System.out.println("  Cannot remove \"" + book.title +
-                        "\" – one or more copies are still on loan.");
+                        "\" - one or more copies are still on loan.");
                 return;
             }
         }
         catalogue.remove(isbn);
-        System.out.println("  Book removed: ISBN " + isbn + " – \"" + book.title + "\"");
+        System.out.println("  Book removed: ISBN " + isbn + " - \"" + book.title + "\"");
     }
 
     @Override
@@ -181,7 +181,7 @@ public class SmartLibrary implements LibraryADT {
     }
 
     // ===========================================================
-    // LibraryADT – Discovery
+    // LibraryADT - Discovery
     // ===========================================================
 
     @Override
@@ -233,7 +233,7 @@ public class SmartLibrary implements LibraryADT {
     }
 
     // ===========================================================
-    // LibraryADT – Cart
+    // LibraryADT - Cart
     // ===========================================================
 
     @Override
@@ -343,7 +343,7 @@ public class SmartLibrary implements LibraryADT {
     }
 
     // ===========================================================
-    // LibraryADT – Borrowing lifecycle
+    // LibraryADT - Borrowing lifecycle
     // ===========================================================
 
     @Override
@@ -417,7 +417,7 @@ public class SmartLibrary implements LibraryADT {
     }
 
     // ===========================================================
-    // LibraryADT – Reservation queue
+    // LibraryADT - Reservation queue
     // ===========================================================
 
     @Override
@@ -432,7 +432,7 @@ public class SmartLibrary implements LibraryADT {
             return;
         }
         if (book.availableCount() > 0) {
-            System.out.println("  Copies are available. Use Cart → Checkout to borrow directly.");
+            System.out.println("  Copies are available. Use Cart -> Checkout to borrow directly.");
             return;
         }
         if (book.waitlist.contains(userId)) {
@@ -466,7 +466,7 @@ public class SmartLibrary implements LibraryADT {
     }
 
     // ===========================================================
-    // LibraryADT – Analytics
+    // LibraryADT - Analytics
     // ===========================================================
 
     @Override
@@ -527,7 +527,7 @@ public class SmartLibrary implements LibraryADT {
     }
 
     // ===========================================================
-    // LibraryADT – Catalogue browsing
+    // LibraryADT - Catalogue browsing
     // ===========================================================
 
     @Override
@@ -592,7 +592,7 @@ public class SmartLibrary implements LibraryADT {
                 "Title", "ISBN", "Copy#", "Borrower", "Due Date", "Days", "Fine (RM)");
         System.out.println("  " + "-".repeat(110));
         for (String[] e : entries) {
-            String displayTitle = e[0].length() > 29 ? e[0].substring(0, 28) + "…" : e[0];
+            String displayTitle = e[0].length() > 29 ? e[0].substring(0, 28) + "..." : e[0];
             System.out.printf("  %-30s %-8s %-6s %-12s %-12s %-8s %s%n",
                     displayTitle, e[1], e[2], e[3], e[4], e[5], e[6]);
         }
@@ -605,7 +605,7 @@ public class SmartLibrary implements LibraryADT {
     }
 
     // ===========================================================
-    // LibraryADT – Ratings
+    // LibraryADT - Ratings
     // ===========================================================
 
     @Override
@@ -618,12 +618,12 @@ public class SmartLibrary implements LibraryADT {
             return;
         }
         book.ratings.put(userId, stars);
-        System.out.printf("  Rating saved: %d star(s) for \"%s\" — new average: %.1f/5 (%d rating(s))%n",
+        System.out.printf("  Rating saved: %d star(s) for \"%s\" - new average: %.1f/5 (%d rating(s))%n",
                 stars, book.title, book.averageRating(), book.ratingCount());
     }
 
     // ===========================================================
-    // LibraryADT – Monthly Report
+    // LibraryADT - Monthly Report
     // ===========================================================
 
     @Override
@@ -657,7 +657,7 @@ public class SmartLibrary implements LibraryADT {
     }
 
     // ===========================================================
-    // LibraryADT – Profile
+    // LibraryADT - Profile
     // ===========================================================
 
     @Override
@@ -668,9 +668,9 @@ public class SmartLibrary implements LibraryADT {
             return;
         }
 
-        System.out.println("  ╔══════════════════════════════════════════════╗");
-        System.out.printf("  ║  User Profile: %-34s║%n", userId);
-        System.out.println("  ╚══════════════════════════════════════════════╝");
+        System.out.println("  +==============================================+");
+        System.out.printf("  |  User Profile: %-34s|%n", userId);
+        System.out.println("  +==============================================+");
         System.out.printf("  Name            : %s%n", user.name);
         System.out.printf("  Loans           : %d / %d slot(s) used%n", user.borrowedCount(), User.MAX_BORROW);
         System.out.printf("  Outstanding Fine: RM %.2f%n", user.outstandingFine);
@@ -758,7 +758,7 @@ public class SmartLibrary implements LibraryADT {
     }
 
     // ===========================================================
-    // LibraryADT – History
+    // LibraryADT - History
     // ===========================================================
 
     @Override
@@ -786,7 +786,7 @@ public class SmartLibrary implements LibraryADT {
             }
             if (!nextUser.canBorrow()) {
                 book.waitlist.poll();
-                System.out.println("  Waitlist user " + nextId + " has reached borrow limit – skipped.");
+                System.out.println("  Waitlist user " + nextId + " has reached borrow limit - skipped.");
                 continue;
             }
 
@@ -845,7 +845,7 @@ public class SmartLibrary implements LibraryADT {
     }
 
     // ===========================================================
-    // Persistence – load
+    // Persistence - load
     // ===========================================================
 
     private void loadDatabase() {
@@ -859,7 +859,7 @@ public class SmartLibrary implements LibraryADT {
     private void loadLibrary() {
         File file = new File(LIBRARY_FILE);
         if (!file.exists()) {
-            System.out.println("  (No library database found – starting fresh.)");
+            System.out.println("  (No library database found - starting fresh.)");
             return;
         }
         /*
@@ -1029,7 +1029,7 @@ public class SmartLibrary implements LibraryADT {
     }
 
     // ===========================================================
-    // Persistence – save
+    // Persistence - save
     // ===========================================================
 
     private void saveDatabase() {
@@ -1182,20 +1182,20 @@ public class SmartLibrary implements LibraryADT {
     public void runMenu() {
         Scanner sc = new Scanner(System.in);
 
-        System.out.println("╔══════════════════════════════════════════════════╗");
-        System.out.println("║          SMART LIBRARY SYSTEM  v4.0              ║");
-        System.out.println("║  BST | HashMap | Queue | Analytics               ║");
-        System.out.println("╚══════════════════════════════════════════════════╝");
+        System.out.println("+==================================================+");
+        System.out.println("|          SMART LIBRARY SYSTEM  v4.0              |");
+        System.out.println("|  BST | HashMap | Queue | Analytics               |");
+        System.out.println("+==================================================+");
 
         loadDatabase();
 
         while (true) {
             System.out.println();
-            System.out.println("┌─────────────────────────────┐");
-            System.out.println("│  [1] Admin Login            │");
-            System.out.println("│  [2] Member Login           │");
-            System.out.println("│  [3] Exit                   │");
-            System.out.println("└─────────────────────────────┘");
+            System.out.println("+-----------------------------+");
+            System.out.println("|  [1] Admin Login            |");
+            System.out.println("|  [2] Member Login           |");
+            System.out.println("|  [3] Exit                   |");
+            System.out.println("+-----------------------------+");
             System.out.print("  Choice: ");
 
             if (!sc.hasNextInt()) {
@@ -1277,55 +1277,55 @@ public class SmartLibrary implements LibraryADT {
 
     private void printAdminMenu() {
         System.out.println();
-        System.out.println("┌──────────────────────────────────────────┐");
-        System.out.println("│           ADMIN DASHBOARD                │");
-        System.out.println("│  [Member Management]                     │");
-        System.out.println("│   1. Register Member                     │");
-        System.out.println("│   2. Remove Member                       │");
-        System.out.println("│   3. List All Members                    │");
-        System.out.println("│  [Catalogue Management]                  │");
-        System.out.println("│   4. Add Book (Register / Add Copies)    │");
-        System.out.println("│   5. Remove Book                         │");
-        System.out.println("│   6. Update Book Details                 │");
-        System.out.println("│  [Transactions]                          │");
-        System.out.println("│   7. Manage Cart                         │");
-        System.out.println("│   8. Return Book                         │");
-        System.out.println("│   9. Renew Book                          │");
-        System.out.println("│  10. Join Waitlist                       │");
-        System.out.println("│  11. Leave Waitlist                      │");
-        System.out.println("│  [Discovery]                             │");
-        System.out.println("│  12. Find Book (ISBN/Title/Author/Genre) │");
-        System.out.println("│  13. List All Books                      │");
-        System.out.println("│  [Reports]                               │");
-        System.out.println("│  14. Overdue Report                      │");
-        System.out.println("│  15. Monthly Activity Report             │");
-        System.out.println("│  [History]                               │");
-        System.out.println("│  16. View Borrowing History (Global)     │");
-        System.out.println("│  17. Logout                              │");
-        System.out.println("└──────────────────────────────────────────┘");
+        System.out.println("+------------------------------------------+");
+        System.out.println("|           ADMIN DASHBOARD                |");
+        System.out.println("|  [Member Management]                     |");
+        System.out.println("|   1. Register Member                     |");
+        System.out.println("|   2. Remove Member                       |");
+        System.out.println("|   3. List All Members                    |");
+        System.out.println("|  [Catalogue Management]                  |");
+        System.out.println("|   4. Add Book (Register / Add Copies)    |");
+        System.out.println("|   5. Remove Book                         |");
+        System.out.println("|   6. Update Book Details                 |");
+        System.out.println("|  [Transactions]                          |");
+        System.out.println("|   7. Manage Cart                         |");
+        System.out.println("|   8. Return Book                         |");
+        System.out.println("|   9. Renew Book                          |");
+        System.out.println("|  10. Join Waitlist                       |");
+        System.out.println("|  11. Leave Waitlist                      |");
+        System.out.println("|  [Discovery]                             |");
+        System.out.println("|  12. Find Book (ISBN/Title/Author/Genre) |");
+        System.out.println("|  13. List All Books                      |");
+        System.out.println("|  [Reports]                               |");
+        System.out.println("|  14. Overdue Report                      |");
+        System.out.println("|  15. Monthly Activity Report             |");
+        System.out.println("|  [History]                               |");
+        System.out.println("|  16. View Borrowing History (Global)     |");
+        System.out.println("|  17. Logout                              |");
+        System.out.println("+------------------------------------------+");
     }
 
     private void printMemberMenu(String name) {
         System.out.println();
-        System.out.println("┌──────────────────────────────────────────┐");
-        System.out.printf("│  MEMBER DASHBOARD  %-21s │%n",
-                name.length() > 20 ? name.substring(0, 19) + "…" : name);
-        System.out.println("│  [Discovery]                             │");
-        System.out.println("│   1. Find Book (ISBN/Title/Author/Genre) │");
-        System.out.println("│   2. Display Hottest Books               │");
-        System.out.println("│   3. Recommend Books                     │");
-        System.out.println("│   4. List All Books                      │");
-        System.out.println("│  [My Account]                            │");
-        System.out.println("│   5. View My Profile                     │");
-        System.out.println("│   6. View My Borrowing History           │");
-        System.out.println("│   7. Logout                              │");
-        System.out.println("└──────────────────────────────────────────┘");
+        System.out.println("+------------------------------------------+");
+        System.out.printf("|  MEMBER DASHBOARD  %-21s |%n",
+                name.length() > 20 ? name.substring(0, 19) + "..." : name);
+        System.out.println("|  [Discovery]                             |");
+        System.out.println("|   1. Find Book (ISBN/Title/Author/Genre) |");
+        System.out.println("|   2. Display Hottest Books               |");
+        System.out.println("|   3. Recommend Books                     |");
+        System.out.println("|   4. List All Books                      |");
+        System.out.println("|  [My Account]                            |");
+        System.out.println("|   5. View My Profile                     |");
+        System.out.println("|   6. View My Borrowing History           |");
+        System.out.println("|   7. Logout                              |");
+        System.out.println("+------------------------------------------+");
     }
 
     private void handleAdminChoice(int choice, Scanner sc) {
         switch (choice) {
 
-            // ── Member Management ────────────────────────────────
+            // -- Member Management --------------------------------
             case 1: {
                 System.out.print("  Enter User ID  : ");
                 String uid = sc.nextLine().trim();
@@ -1344,7 +1344,7 @@ public class SmartLibrary implements LibraryADT {
                 break;
             }
 
-            // ── Catalogue Management ─────────────────────────────
+            // -- Catalogue Management -----------------------------
             case 4: {
                 System.out.print("  Enter ISBN (number): ");
                 int isbn = readInt(sc);
@@ -1412,14 +1412,14 @@ public class SmartLibrary implements LibraryADT {
                             editing = false;
                             break;
                         default:
-                            System.out.println("  Enter 1–5.");
+                            System.out.println("  Enter 1-5.");
                     }
                 }
                 updateBook(isbn, newTitle, newAuthor, newLocation, newGenre);
                 break;
             }
 
-            // ── Transactions ─────────────────────────────────────
+            // -- Transactions -------------------------------------
             case 7: {
                 System.out.print("  Enter Member ID: ");
                 String uid = sc.nextLine().trim();
@@ -1468,7 +1468,7 @@ public class SmartLibrary implements LibraryADT {
                 break;
             }
 
-            // ── Discovery ────────────────────────────────────────
+            // -- Discovery ----------------------------------------
             case 12: {
                 System.out.println("  Search by:  1. ISBN   2. Title   3. Author   4. Genre");
                 System.out.print("  Choice: ");
@@ -1487,7 +1487,7 @@ public class SmartLibrary implements LibraryADT {
                 break;
             }
 
-            // ── Reports ──────────────────────────────────────────
+            // -- Reports ------------------------------------------
             case 14: {
                 displayOverdueReport();
                 break;
@@ -1514,7 +1514,7 @@ public class SmartLibrary implements LibraryADT {
                 break;
             }
 
-            // ── History ──────────────────────────────────────────
+            // -- History ------------------------------------------
             case 16: {
                 viewHistory();
                 break;
@@ -1528,7 +1528,7 @@ public class SmartLibrary implements LibraryADT {
     private void handleMemberChoice(int choice, String userId, Scanner sc) {
         switch (choice) {
 
-            // ── Discovery ────────────────────────────────────────
+            // -- Discovery ----------------------------------------
             case 1: {
                 System.out.println("  Search by:  1. ISBN   2. Title   3. Author   4. Genre");
                 System.out.print("  Choice: ");
@@ -1561,7 +1561,7 @@ public class SmartLibrary implements LibraryADT {
                 break;
             }
 
-            // ── My Account ───────────────────────────────────────
+            // -- My Account ---------------------------------------
             case 5: {
                 viewUserProfile(userId);
                 break;
@@ -1579,13 +1579,13 @@ public class SmartLibrary implements LibraryADT {
     private void cartMenu(String userId, Scanner sc) {
         while (true) {
             System.out.println();
-            System.out.println("  ┌─ Cart Menu (" + userId + ") ─────────────────┐");
-            System.out.println("  │  a. Add book to cart                    │");
-            System.out.println("  │  b. Remove book from cart               │");
-            System.out.println("  │  c. View cart                           │");
-            System.out.println("  │  d. Checkout (borrow all)               │");
-            System.out.println("  │  e. Back to main menu                   │");
-            System.out.println("  └─────────────────────────────────────────┘");
+            System.out.println("  +- Cart Menu (" + userId + ") -----------------+");
+            System.out.println("  |  a. Add book to cart                    |");
+            System.out.println("  |  b. Remove book from cart               |");
+            System.out.println("  |  c. View cart                           |");
+            System.out.println("  |  d. Checkout (borrow all)               |");
+            System.out.println("  |  e. Back to main menu                   |");
+            System.out.println("  +-----------------------------------------+");
             System.out.print("  Choice: ");
             String ch = sc.nextLine().trim().toLowerCase();
             switch (ch) {

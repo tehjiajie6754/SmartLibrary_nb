@@ -11,7 +11,7 @@ import java.util.Stack;
 
 /**
  * ============================================================
- * TASK 2 – Borrowing History: Stack (LIFO)
+ * TASK 2 - Borrowing History: Stack (LIFO)
  * ============================================================
  * Each push records who borrowed which copy of which book,
  * on what date, and in which genre.
